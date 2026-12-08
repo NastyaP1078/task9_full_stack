@@ -1,0 +1,5 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Новости — native</title><link rel="stylesheet" href="style.css"></head><body><a href="index.html">К эксперименту</a><h1>Новости: native</h1><p id="status">Загрузка…</p><main id="news"></main><script>
+const n=Number(new URLSearchParams(location.search).get('n')||10),url='data/'+n+'.json';
+function fail(e){document.getElementById('status').textContent='Ошибка: '+e;}
+function render(items){const fragment=document.createDocumentFragment();for(const item of items){const a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('p');h.textContent=item.title;p.textContent=item.text;a.append(h,p);fragment.append(a);}document.getElementById('news').append(fragment); requestAnimationFrame(()=>requestAnimationFrame(()=>{window.result={n,mode:'native',ms:performance.now()};document.getElementById('status').textContent=`${n} новостей; время: ${window.result.ms.toFixed(1)} мс`;}));}
+fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(render).catch(fail);</script></body></html>
